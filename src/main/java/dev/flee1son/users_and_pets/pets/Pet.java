@@ -1,5 +1,7 @@
 package dev.flee1son.users_and_pets.pets;
 
+import java.util.Objects;
+
 public class Pet {
     private final Long id;
 
@@ -35,5 +37,17 @@ public class Pet {
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Pet pet = (Pet) o;
+        return Objects.equals(id, pet.id) && Objects.equals(userId, pet.userId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, userId);
     }
 }

@@ -3,6 +3,7 @@ package dev.flee1son.users_and_pets.users;
 import dev.flee1son.users_and_pets.pets.Pet;
 
 import java.util.List;
+import java.util.Objects;
 
 public class User {
 
@@ -62,5 +63,17 @@ public class User {
 
     public void setPets(List<Pet> pets) {
         this.pets = pets;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(id, user.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

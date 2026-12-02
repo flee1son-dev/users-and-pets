@@ -2,20 +2,24 @@ package dev.flee1son.users_and_pets.users;
 
 import dev.flee1son.users_and_pets.users.dto.UserCreateUpdateRequest;
 import dev.flee1son.users_and_pets.users.dto.UserResponse;
+import dev.flee1son.users_and_pets.pets.PetRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final PetRepository petRepository;
     private final UserMapper userMapper;
     private Long nextId;
 
-    public UserService(UserRepository userRepository, UserMapper userMapper) {
+    public UserService(UserRepository userRepository, UserMapper userMapper, PetRepository petRepository) {
         this.nextId = 0L;
         this.userRepository = userRepository;
+        this.petRepository = petRepository;
         this.userMapper = userMapper;
     }
 
@@ -47,13 +51,16 @@ public class UserService {
         return userMapper.toResponse(user);
     }
 
-    //TODO delete user's pets with petRepository
     public void deleteUserById(Long id) {
-        var user = findUserById(id);
+        var user = findUserEntityById(id);
         userRepository.delete(id);
+        List<Long> listPetIds = user.getPets().stream()
+                .flatMap(pet -> pet.getId().describeConstable().stream())
+                .toList();
+        petRepository.deleteByListIds(listPetIds);
     }
 
-    private User findUserEntityById(Long id){
-        return userRepository.findById(id).orElseThrow(NoSuchElementException::new);
+    public User findUserEntityById(Long id){
+        return userRepository.findById(id).orElseThrow(() -> new NoSuchElementException("User Not Found"));
     }
 }
