@@ -18,9 +18,7 @@ public class GlobalExceptionHandler {
     private final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler
-    public ResponseEntity<ServerMessageError> handleGenericException(
-            Exception e
-    ){
+    public ResponseEntity<ServerMessageError> handleGenericException(Exception e){
         log.error("Got a generic exception");
 
         var error = new ServerMessageError(
@@ -33,9 +31,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
-    public ResponseEntity<ServerMessageError> handleValidationErrorException(
-            MethodArgumentNotValidException e
-    ){
+    public ResponseEntity<ServerMessageError> handleValidationErrorException(MethodArgumentNotValidException e){
         log.error("Got a validation exception");
         var detailedMessage = e.getBindingResult()
                 .getFieldErrors()
@@ -53,9 +49,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
-    public ResponseEntity<ServerMessageError> handleNoSuchElementException(
-            NoSuchElementException e
-    ){
+    public ResponseEntity<ServerMessageError> handleNoSuchElementException(NoSuchElementException e){
         log.error("Got a no such elements exception");
 
         var error = new ServerMessageError(

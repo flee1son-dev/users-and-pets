@@ -20,7 +20,7 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping("")
+    @PostMapping
     public ResponseEntity<UserResponse> createUser(
             @Valid @RequestBody UserCreateUpdateRequest request
     ){

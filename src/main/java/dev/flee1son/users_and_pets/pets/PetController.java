@@ -3,7 +3,6 @@ package dev.flee1son.users_and_pets.pets;
 import dev.flee1son.users_and_pets.pets.dto.PetCreateRequest;
 import dev.flee1son.users_and_pets.pets.dto.PetResponse;
 import dev.flee1son.users_and_pets.pets.dto.PetUpdateRequest;
-import dev.flee1son.users_and_pets.users.UserService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +21,7 @@ public class PetController {
         this.petService = petService;
     }
 
-    @PostMapping("")
+    @PostMapping
     public ResponseEntity<PetResponse> createPet(
             @Valid @RequestBody PetCreateRequest request
             ){
